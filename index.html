@@ -19,6 +19,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4
 a.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 section{padding:64px 0}
+.wa{background:#1f8f4e!important;color:#fff!important;border:0!important}
+.fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;background:#1f8f4e;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -37,15 +40,16 @@ nav b{font-size:20px}nav a{color:#f6f1e7;text-decoration:none;font-weight:700}
 .hero svg{width:100%;height:auto;max-height:440px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-height:260px;order:-1}}
 </style>
+<a class="fab" href="https://wa.me/966576703209" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>واتساب</a>
 <header>
  <div class="wrap">
-  <nav><b>نوڤا رلاكسشن سبا</b><a href="tel:+966576703209" dir="ltr">057 670 3209</a></nav>
+  <nav><b>نوڤا رلاكسشن سبا</b><span style="display:flex;gap:16px;flex-wrap:wrap"><a href="https://wa.me/966576703209">واتساب</a><a href="tel:+966576703209" dir="ltr">057 670 3209</a></span></nav>
   <div class="hero">
    <div>
     <h1>جلسة استرخاء احترافية في منزلك بالرياض</h1>
     <p>خدمة مساج علاجي واسترخاء منزلية بمعالجين مدرّبين، أدوات نظيفة ومعقّمة، ومواعيد مسبقة تناسب وقتك.</p>
     <p class="en">Professional relaxation and therapeutic massage, delivered to your home in Riyadh.</p>
-    <div class="cta"><a class="btn" href="tel:+966576703209">احجز موعدك</a><a class="btn alt" href="https://wa.me/966576703209">واتساب</a></div>
+    <div class="cta"><a class="btn" href="tel:+966576703209">احجز موعدك</a><a class="btn wa" href="https://wa.me/966576703209">واتساب</a></div>
    </div>
    <svg viewBox="0 0 400 360" role="img" aria-label="أحجار مساج وورقة نبات وقطرة زيت">
     <circle cx="200" cy="180" r="160" fill="#2a6049"/>
@@ -69,6 +73,7 @@ nav b{font-size:20px}nav a{color:#f6f1e7;text-decoration:none;font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .card h3{font-size:22px}.card p{margin:0;color:var(--soft)}
 .card .en{display:block;margin-top:8px;font-size:14px}
+.card a.btn{margin-top:16px;min-height:44px;padding:0 18px;font-size:15px}
 </style>
 <section id="services">
  <div class="wrap">
@@ -91,6 +96,7 @@ nav b{font-size:20px}nav a{color:#f6f1e7;text-decoration:none;font-weight:700}
   <h2>كيف تتم الزيارة</h2>
   <p class="en">How a home visit works</p>
   <div class="steps" id="steps"></div>
+  <div class="cta" style="margin-top:32px"><a class="btn wa" href="https://wa.me/966576703209">ابدأ الحجز عبر واتساب</a></div>
  </div>
 </section>
 
@@ -104,6 +110,7 @@ nav b{font-size:20px}nav a{color:#f6f1e7;text-decoration:none;font-weight:700}
   <div>
    <h2>معايير الخدمة</h2>
    <p class="en">Service standards</p>
+   <div class="cta"><a class="btn wa" href="https://wa.me/966576703209">اسألنا عبر واتساب</a></div>
   </div>
   <ul>
    <li>جميع الخدمات مساج علاجي واسترخاء احترافي فقط، وفق الأنظمة المعمول بها في المملكة العربية السعودية.</li>
@@ -131,12 +138,12 @@ nav b{font-size:20px}nav a{color:#f6f1e7;text-decoration:none;font-weight:700}
    <div><h3>العنوان</h3><p>شارع الأمير مقرن بن عبدالعزيز، حي النزهة، الرياض 12474</p><p class="en" style="font-weight:400">QP58+G3V, Prince Muqrin Ibn Abdulaziz St, An Nuzhah, Riyadh 12474</p><p style="font-size:16px;margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=QP58%2BG3V%20Riyadh">عرض على الخريطة</a></p></div>
    <div><h3>منطقة الخدمة</h3><p>زيارات منزلية داخل مدينة الرياض</p></div>
   </div>
-  <div class="cta" style="margin-top:28px"><a class="btn" href="tel:+966576703209">اتصل الآن للحجز</a><a class="btn alt" href="https://wa.me/966576703209">احجز عبر واتساب</a></div>
+  <div class="cta" style="margin-top:28px"><a class="btn" href="tel:+966576703209">اتصل الآن للحجز</a><a class="btn wa" href="https://wa.me/966576703209">احجز عبر واتساب</a></div>
  </div>
 </section>
 
 <style>
-footer{background:var(--green);color:#dfe7df;padding:28px 0;font-size:15px}
+footer{background:var(--green);color:#dfe7df;padding:28px 0 90px;font-size:15px}
 footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <footer>
@@ -163,7 +170,7 @@ const steps = [
  ["٣","نصل إليك","يحضر المعالج بكامل الأدوات النظيفة والمعقّمة."],
  ["٤","استرخِ","جلستك في منزلك دون عناء التنقل."]
 ];
-document.getElementById('svc').innerHTML = services.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><span class="en">${s[2]}</span></div>`).join('');
+document.getElementById('svc').innerHTML = services.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><span class="en">${s[2]}</span><a class="btn wa" href="https://wa.me/966576703209">احجز عبر واتساب</a></div>`).join('');
 document.getElementById('steps').innerHTML = steps.map(s=>`<div class="step"><b>${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 const parts = [];
 if (CR) parts.push('سجل تجاري: ' + CR);
