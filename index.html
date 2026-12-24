@@ -33,6 +33,15 @@ h3 .e{font-size:.72em;font-weight:500;margin-top:0}
 summary .a,summary .e{display:inline}summary .e{display:block;font-weight:500;padding-inline-start:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 28px;border-radius:12px;background:var(--clay);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
 .btn:hover{background:#98431f}
+.btn svg,.bk svg{width:20px;height:20px;flex:none}
+.wab{background:#167a45}.wab:hover{background:#0f6338}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.svc .bk{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 18px;border:2px solid #167a45;border-radius:10px;color:#0f6338;font-weight:700;text-decoration:none;white-space:nowrap}
+.svc .bk svg{width:20px;height:20px}
+.svc .bk:hover{background:#167a45;color:#fff}
+.bk .a,.bk .e{display:inline;margin:0;font-size:inherit;opacity:1}
+.tel{display:block;width:max-content;max-width:100%;margin:18px 0 24px;direction:ltr;font-weight:700;font-size:clamp(38px,6vw,62px);line-height:1.1;color:#fff;text-decoration:none;white-space:nowrap}
+.bar{display:none}
 /* hero */
 header{background:var(--green);color:var(--sand)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
@@ -47,7 +56,7 @@ h1{font-size:clamp(36px,5.6vw,62px);line-height:1.25}
 section{padding:80px 0}
 .lead{color:var(--soft);margin-top:8px;max-width:38em}
 .svc{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
-.svc li{display:grid;grid-template-columns:52px 1fr 1.5fr;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:52px 1fr 1.4fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
 .svc svg{width:44px;height:44px}
 .svc h3{font-size:24px}
 .svc p{color:var(--soft)}
@@ -78,7 +87,9 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
 @media(max-width:820px){
  .hero{grid-template-columns:1fr;gap:0}.copy{padding:24px 0 28px}.hero>svg{max-height:300px}
  section{padding:56px 0}
- .svc li{grid-template-columns:44px 1fr;gap:4px 16px}.svc p{grid-column:2}
+ .svc li{grid-template-columns:44px 1fr;gap:4px 16px}.svc p,.svc .bk{grid-column:2}.svc .bk{justify-self:start;margin-top:12px}
+ .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}.bar .btn{flex:1;min-height:50px;padding:6px 8px}
+ footer{padding-bottom:100px}
  .steps{grid-template-columns:1fr 1fr}
  .two,.cgrid{grid-template-columns:1fr;gap:48px}
 }
@@ -88,6 +99,8 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.600 10.800a15.200 15.200 0 0 0 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.200.4 2.400.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .700-.2 1z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></symbol>
 <pattern id="naj" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 11 3l11 19z" fill="#fbf7ef"/></pattern>
 </defs></svg>
 
@@ -101,7 +114,7 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
    <div class="copy">
     <h1><span class="a">استرخِ في منزلك، ونحن نأتي إليك</span><span class="e" lang="en">Relax at home. We come to you.</span></h1>
     <p><span class="a">جلسات مساج واسترخاء منزلية في الرياض، بفريق مدرّب وأدوات نظيفة ومعقّمة، وفي موعد يناسبك.</span><span class="e" lang="en">Home massage and relaxation sessions in Riyadh, with a trained team, clean sterilized tools, and a time that suits you.</span></p>
-    <a class="btn" href="#services"><span class="a">تعرّف على الجلسات</span><span class="e" lang="en">See the sessions</span></a>
+    <div class="cta"><a class="btn wab" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AC%20%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9."><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز عبر واتساب</span><span class="e" lang="en">WhatsApp</span></a><a class="btn" href="tel:+966576703209"><svg aria-hidden="true"><use href="#ph"/></svg><span class="a">اتصل بنا</span><span class="e" lang="en">Call</span></a></div>
    </div>
    <svg viewBox="0 0 440 460" role="img" aria-label="باب نجدي وأحجار مساج وغصن أخضر">
     <path d="M50 460V170a170 170 0 0 1 340 0v290z" fill="#b4532a"/>
@@ -125,12 +138,12 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
   <h2><span class="a">اختر جلستك</span><span class="e" lang="en">Choose your session</span></h2>
   <p class="lead"><span class="a">ست جلسات، لكل منها إحساس مختلف.</span><span class="e" lang="en">Six sessions, each with a different feel.</span></p>
   <ul class="svc">
-   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 15c6-6 11-6 17 0s11 6 17 0M5 29c6-6 11-6 17 0s11 6 17 0"/></svg><h3><span class="a">مساج الاسترخاء</span><span class="e" lang="en">Relaxation massage</span></h3><p><span class="a">ضغط خفيف إلى متوسط لجلسة هادئة بعد يوم طويل.</span><span class="e" lang="en">Light to medium pressure for a calm session after a long day.</span></p></li>
-   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 36c-9 0-16-5-18-13 6-1 11 1 14 5-2-8 0-15 4-20 4 5 6 12 4 20 3-4 8-6 14-5-2 8-9 13-18 13z"/></svg><h3><span class="a">المساج التايلاندي</span><span class="e" lang="en">Thai massage</span></h3><p><span class="a">تمديد وضغط على الطريقة التايلاندية التقليدية.</span><span class="e" lang="en">Stretching and pressure in the traditional Thai style.</span></p></li>
-   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36C6 18 18 8 37 7c0 19-9 30-25 28M8 38c4-10 10-16 18-20"/></svg><h3><span class="a">المساج الصحي</span><span class="e" lang="en">Wellness massage</span></h3><p><span class="a">جلسة متوازنة للجسم كله لراحتك ونشاطك.</span><span class="e" lang="en">A balanced full-body session for comfort and freshness.</span></p></li>
-   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 5v24M13 21l9 9 9-9M7 38h30"/></svg><h3><span class="a">مساج الضغط العميق</span><span class="e" lang="en">Deep pressure massage</span></h3><p><span class="a">ضغط أقوى يركّز على الظهر والرقبة والكتفين.</span><span class="e" lang="en">Firmer pressure focused on the back, neck and shoulders.</span></p></li>
-   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M22 5c0 0-13 14-13 23a13 13 0 0 0 26 0C35 19 22 5 22 5z"/></svg><h3><span class="a">مساج بالزيوت العطرية</span><span class="e" lang="en">Aromatherapy oil massage</span></h3><p><span class="a">زيوت عطرية مختارة لإحساس بالراحة والانتعاش.</span><span class="e" lang="en">Selected aromatic oils for a fresh, restful feeling.</span></p></li>
-   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" aria-hidden="true"><ellipse cx="22" cy="34" rx="17" ry="6"/><ellipse cx="22" cy="22" rx="12" ry="5"/><ellipse cx="22" cy="12" rx="7" ry="4"/></svg><h3><span class="a">مساج الأحجار الساخنة</span><span class="e" lang="en">Hot stone massage</span></h3><p><span class="a">أحجار دافئة تضيف إلى الجلسة دفئًا وهدوءًا.</span><span class="e" lang="en">Warm stones that add heat and calm to your session.</span></p></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 15c6-6 11-6 17 0s11 6 17 0M5 29c6-6 11-6 17 0s11 6 17 0"/></svg><h3><span class="a">مساج الاسترخاء</span><span class="e" lang="en">Relaxation massage</span></h3><p><span class="a">ضغط خفيف إلى متوسط لجلسة هادئة بعد يوم طويل.</span><span class="e" lang="en">Light to medium pressure for a calm session after a long day.</span></p><a class="bk" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%3A%20%D9%85%D8%B3%D8%A7%D8%AC%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%AE%D8%A7%D8%A1"><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز</span><span class="e" lang="en">Book</span></a></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 36c-9 0-16-5-18-13 6-1 11 1 14 5-2-8 0-15 4-20 4 5 6 12 4 20 3-4 8-6 14-5-2 8-9 13-18 13z"/></svg><h3><span class="a">المساج التايلاندي</span><span class="e" lang="en">Thai massage</span></h3><p><span class="a">تمديد وضغط على الطريقة التايلاندية التقليدية.</span><span class="e" lang="en">Stretching and pressure in the traditional Thai style.</span></p><a class="bk" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%3A%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AC%20%D8%A7%D9%84%D8%AA%D8%A7%D9%8A%D9%84%D8%A7%D9%86%D8%AF%D9%8A"><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز</span><span class="e" lang="en">Book</span></a></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36C6 18 18 8 37 7c0 19-9 30-25 28M8 38c4-10 10-16 18-20"/></svg><h3><span class="a">المساج الصحي</span><span class="e" lang="en">Wellness massage</span></h3><p><span class="a">جلسة متوازنة للجسم كله لراحتك ونشاطك.</span><span class="e" lang="en">A balanced full-body session for comfort and freshness.</span></p><a class="bk" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%3A%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A"><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز</span><span class="e" lang="en">Book</span></a></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 5v24M13 21l9 9 9-9M7 38h30"/></svg><h3><span class="a">مساج الضغط العميق</span><span class="e" lang="en">Deep pressure massage</span></h3><p><span class="a">ضغط أقوى يركّز على الظهر والرقبة والكتفين.</span><span class="e" lang="en">Firmer pressure focused on the back, neck and shoulders.</span></p><a class="bk" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%3A%20%D9%85%D8%B3%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B6%D8%BA%D8%B7%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82"><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز</span><span class="e" lang="en">Book</span></a></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M22 5c0 0-13 14-13 23a13 13 0 0 0 26 0C35 19 22 5 22 5z"/></svg><h3><span class="a">مساج بالزيوت العطرية</span><span class="e" lang="en">Aromatherapy oil massage</span></h3><p><span class="a">زيوت عطرية مختارة لإحساس بالراحة والانتعاش.</span><span class="e" lang="en">Selected aromatic oils for a fresh, restful feeling.</span></p><a class="bk" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%3A%20%D9%85%D8%B3%D8%A7%D8%AC%20%D8%A8%D8%A7%D9%84%D8%B2%D9%8A%D9%88%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B7%D8%B1%D9%8A%D8%A9"><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز</span><span class="e" lang="en">Book</span></a></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="#b4532a" stroke-width="3" aria-hidden="true"><ellipse cx="22" cy="34" rx="17" ry="6"/><ellipse cx="22" cy="22" rx="12" ry="5"/><ellipse cx="22" cy="12" rx="7" ry="4"/></svg><h3><span class="a">مساج الأحجار الساخنة</span><span class="e" lang="en">Hot stone massage</span></h3><p><span class="a">أحجار دافئة تضيف إلى الجلسة دفئًا وهدوءًا.</span><span class="e" lang="en">Warm stones that add heat and calm to your session.</span></p><a class="bk" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%3A%20%D9%85%D8%B3%D8%A7%D8%AC%20%D8%A7%D9%84%D8%A3%D8%AD%D8%AC%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AE%D9%86%D8%A9"><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">احجز</span><span class="e" lang="en">Book</span></a></li>
   </ul>
  </div>
 </section>
@@ -139,7 +152,7 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
  <div class="wrap">
   <h2><span class="a">كيف تتم الزيارة</span><span class="e" lang="en">How a visit works</span></h2>
   <ol class="steps">
-   <li><span class="n"><span class="a">١</span><span class="e" lang="en">1</span></span><h3><span class="a">تختار جلستك</span><span class="e" lang="en">You choose</span></h3><p><span class="a">تحدّد الجلسة والوقت والعنوان.</span><span class="e" lang="en">Pick a session, a time and your address.</span></p></li>
+   <li><span class="n"><span class="a">١</span><span class="e" lang="en">1</span></span><h3><span class="a">تختار جلستك</span><span class="e" lang="en">You choose</span></h3><p><span class="a">راسلنا أو اتصل، وحدّد الجلسة والوقت والعنوان.</span><span class="e" lang="en">Message or call us with the session, time and address.</span></p></li>
    <li><span class="n"><span class="a">٢</span><span class="e" lang="en">2</span></span><h3><span class="a">نؤكد الموعد</span><span class="e" lang="en">We confirm</span></h3><p><span class="a">نراجع معك التفاصيل قبل الزيارة.</span><span class="e" lang="en">We go over the details with you before the visit.</span></p></li>
    <li><span class="n"><span class="a">٣</span><span class="e" lang="en">3</span></span><h3><span class="a">نصل إليك</span><span class="e" lang="en">We arrive</span></h3><p><span class="a">نحضر ومعنا كل الأدوات نظيفة ومعقّمة.</span><span class="e" lang="en">We bring everything, clean and sterilized.</span></p></li>
    <li><span class="n"><span class="a">٤</span><span class="e" lang="en">4</span></span><h3><span class="a">تسترخي</span><span class="e" lang="en">You relax</span></h3><p><span class="a">جلستك في منزلك، دون عناء الطريق.</span><span class="e" lang="en">Your session at home, with no traffic.</span></p></li>
@@ -171,7 +184,11 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
 
 <section class="contact" id="contact">
  <div class="wrap cgrid">
-  <h2><span class="a">في خدمتكم داخل الرياض</span><span class="e" lang="en">Serving homes across Riyadh</span></h2>
+  <div>
+   <h2><span class="a">احجز جلستك الآن</span><span class="e" lang="en">Book your session</span></h2>
+   <a class="tel" href="tel:+966576703209">057 670 3209</a>
+   <div class="cta"><a class="btn wab" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AC%20%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9."><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">راسلنا على واتساب</span><span class="e" lang="en">WhatsApp</span></a><a class="btn" href="tel:+966576703209"><svg aria-hidden="true"><use href="#ph"/></svg><span class="a">اتصل الآن</span><span class="e" lang="en">Call now</span></a></div>
+  </div>
   <dl class="info">
    <dt><span class="a">منطقة الخدمة</span><span class="e" lang="en">Service area</span></dt><dd><span class="a">مدينة الرياض</span><span class="e" lang="en">Riyadh city</span></dd>
    <dt><span class="a">العنوان</span><span class="e" lang="en">Address</span></dt><dd><span class="a">شارع الأمير مقرن بن عبدالعزيز، حي النزهة، الرياض 12474</span><span class="e" lang="en">Prince Muqrin Ibn Abdulaziz St, An Nuzhah, Riyadh 12474</span></dd>
@@ -183,5 +200,6 @@ footer{background:#0f2d23;color:#b9cbbf;padding:26px 0;font-size:15px}
 
 <footer><div class="wrap">© نوڤا رلاكسشن سبا · Nova Relaxation Spa</div></footer>
 
+<div class="bar"><a class="btn wab" href="https://wa.me/966576703209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%85%D8%B3%D8%A7%D8%AC%20%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9."><svg aria-hidden="true"><use href="#wa"/></svg><span class="a">واتساب</span><span class="e" lang="en">WhatsApp</span></a><a class="btn" href="tel:+966576703209"><svg aria-hidden="true"><use href="#ph"/></svg><span class="a">اتصل</span><span class="e" lang="en">Call</span></a></div>
 </body>
 </html>
